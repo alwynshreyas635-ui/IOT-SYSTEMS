@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Explorer — Devices</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">IOT<span>●</span>EXPLORER</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="devices.html" class="active">Devices</a></li>
+        <li><a href="sensors.html">Sensors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        NETWORK LIVE
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Content ── -->
+  <main class="page-main">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <p class="section-label">Device Registry</p>
+        <h2 class="section-title">IoT Device Catalog</h2>
+        <p class="section-desc">
+          All registered smart devices on the network. Data is fetched live from the backend API.
+        </p>
+      </div>
+
+      <!-- Device count badge -->
+      <div style="margin-bottom: 1.5rem; display:flex; align-items:center; gap:0.75rem;">
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">
+          Total Devices:
+        </span>
+        <span id="device-count" style="font-family:var(--font-display);font-size:0.9rem;color:var(--accent-cyan);">—</span>
+        <span id="api-badge" style="font-family:var(--font-mono);font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:3px;background:#00d4ff08;border:1px solid #00d4ff22;color:var(--accent-cyan);margin-left:auto;">
+          GET /api/devices
+        </span>
+      </div>
+
+      <!-- Dynamic content area -->
+      <div id="devices-container">
+        <!-- Loading spinner shown first -->
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p class="loading-text">FETCHING DEVICES...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">IOT●EXPLORER</span>
+        <span class="footer-copy">© 2025 IoT Explorer. Built with Node.js + Express + MySQL.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Load devices when the page is ready
+    loadDevices();
+  </script>
+
+</body>
+</html>

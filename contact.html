@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Explorer — Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">IOT<span>●</span>EXPLORER</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="sensors.html">Sensors</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        NETWORK LIVE
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Content ── -->
+  <main class="page-main">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <p class="section-label" style="color:var(--accent-orange)">Get in Touch</p>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-desc">
+          Have a question or project in mind? Send us a message and our team will respond within 24 hours.
+        </p>
+      </div>
+
+      <div class="contact-grid fade-in">
+
+        <!-- ── Left: Info Panel ── -->
+        <div class="contact-info">
+          <h3>// SUPPORT CHANNELS</h3>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📧</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">support@iotexplorer.dev</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Bengaluru, Karnataka, India</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div>
+              <div class="contact-item-label">Response Time</div>
+              <div class="contact-item-value">Within 24 hours</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-item-icon">🔌</div>
+            <div>
+              <div class="contact-item-label">API Status</div>
+              <div class="contact-item-value" style="color:var(--accent-green)">● All Systems Operational</div>
+            </div>
+          </div>
+
+          <!-- API endpoint tag -->
+          <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-dark);border-radius:6px;border:1px solid var(--border);">
+            <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text-muted);margin-bottom:0.4rem;">POST ENDPOINT</div>
+            <code style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent-orange)">
+              /api/contact
+            </code>
+          </div>
+        </div>
+
+        <!-- ── Right: Contact Form ── -->
+        <div class="contact-form-card">
+          <h3 class="form-title">Send a Message</h3>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name <span>*</span></label>
+              <input
+                type="text"
+                id="name"
+                placeholder="John Doe"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="email">Email <span>*</span></label>
+              <input
+                type="email"
+                id="email"
+                placeholder="john@example.com"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input
+              type="text"
+              id="subject"
+              placeholder="How can we help?"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message <span>*</span></label>
+            <textarea
+              id="message"
+              rows="5"
+              placeholder="Describe your query or project..."
+              required
+            ></textarea>
+          </div>
+
+          <button class="btn btn-submit" onclick="submitContact()">
+            ⟶ TRANSMIT MESSAGE
+          </button>
+
+          <!-- Form status -->
+          <div id="form-status" style="display:none; margin-top:1rem; font-family:var(--font-mono); font-size:0.8rem;"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Toast Notification ── -->
+  <div id="toast" class="toast">
+    <span id="toast-icon" class="toast-icon"></span>
+    <div>
+      <div id="toast-text" class="toast-text"></div>
+      <div id="toast-sub" class="toast-sub"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">IOT●EXPLORER</span>
+        <span class="footer-copy">© 2025 IoT Explorer. Built with Node.js + Express + MySQL.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

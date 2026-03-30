@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IoT Explorer — Sensors</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-sensors">
+
+  <!-- ── Navigation ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">IOT<span>●</span>EXPLORER</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="devices.html">Devices</a></li>
+        <li><a href="sensors.html" class="active">Sensors</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        NETWORK LIVE
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── Page Content ── -->
+  <main class="page-main">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <p class="section-label" style="color:var(--accent-green)">Sensor Network</p>
+        <h2 class="section-title">Sensor Catalog</h2>
+        <p class="section-desc">
+          Types of sensors deployed across the IoT network. Data pulled from the backend API in real time.
+        </p>
+      </div>
+
+      <!-- Sensor count badge -->
+      <div style="margin-bottom: 1.5rem; display:flex; align-items:center; gap:0.75rem;">
+        <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;">
+          Total Sensors:
+        </span>
+        <span id="sensor-count" style="font-family:var(--font-display);font-size:0.9rem;color:var(--accent-green);">—</span>
+        <span style="font-family:var(--font-mono);font-size:0.65rem;padding:0.15rem 0.5rem;border-radius:3px;background:#00ff880a;border:1px solid #00ff8822;color:var(--accent-green);margin-left:auto;">
+          GET /api/sensors
+        </span>
+      </div>
+
+      <!-- Dynamic content area -->
+      <div id="sensors-container">
+        <div class="loading-state">
+          <div class="spinner" style="border-top-color:var(--accent-green)"></div>
+          <p class="loading-text">FETCHING SENSORS...</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-brand">IOT●EXPLORER</span>
+        <span class="footer-copy">© 2025 IoT Explorer. Built with Node.js + Express + MySQL.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Load sensors when the page is ready
+    loadSensors();
+  </script>
+
+</body>
+</html>
